@@ -1,0 +1,73 @@
+<nav class="navbar">
+  <!-- Logo, Buscador, Iconos -->
+  <div class="fila-superior">
+    <!-- Logo izquierda -->
+    <a routerLink="/" class="logo">
+      <span class="icono-moneda">L</span>
+      <span class="texto-logo">Luxe Joyas</span>
+    </a>
+
+    <!-- Buscador centro con autocompletado -->
+    <div class="buscador-container">
+      <form (submit)="onSearchSubmit(); $event.preventDefault()" class="buscador-form">
+        <div class="buscador-input-wrapper">
+          <span class="buscador-icon">🔍</span>
+          <input 
+            type="text" 
+            class="buscador-input"
+            placeholder="Buscar joyas por nombre o SKU..."
+            [(ngModel)]="searchQuery"
+            name="searchQuery"
+            (input)="onSearchInput($event)"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            autocomplete="off"
+          >
+          <button type="submit" class="buscador-btn">Buscar</button>
+        </div>
+        
+        <!-- Dropdown de autocompletado -->
+        <div class="autocomplete-dropdown" *ngIf="showDropdown">
+          <div class="autocomplete-header">
+            <span>Productos encontrados ({{searchResults.length}})</span>
+          </div>
+          <div class="autocomplete-results">
+            <div 
+              *ngFor="let product of searchResults" 
+              class="autocomplete-item"
+              (mousedown)="selectProduct(product)"
+            >
+              <img [src]="product.imagen" [alt]="product.nombre" class="autocomplete-image">
+              <div class="autocomplete-info">
+                <div class="autocomplete-name" [innerHTML]="highlightMatch(product.nombre)"></div>
+                <div class="autocomplete-sku">{{product.sku}}</div>
+              </div>
+              <div class="autocomplete-price">
+                ${{dataService.formatPrice(product.precio)}}
+              </div>
+            </div>
+          </div>
+          <div class="autocomplete-footer" (mousedown)="onSearchSubmit()">
+            Ver todos los resultados para "{{searchQuery}}"
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Iconos derecha -->
+    <div class="iconos-derecha">
+      <a routerLink="/mi-cuenta" class="icono">👤</a>
+      <a routerLink="/carrito" class="icono">🛒</a>
+    </div>
+  </div>
+
+  <!-- Subtítulos / Categorías -->
+  <div class="subtitulos">
+    <a routerLink="/tienda" [queryParams]="{categoria: 'anillos'}"><span>Anillos</span></a>
+    <a routerLink="/tienda" [queryParams]="{categoria: 'collares'}"><span>Collares</span></a>
+    <a routerLink="/tienda" [queryParams]="{categoria: 'pulseras'}"><span>Pulseras</span></a>
+    <a routerLink="/tienda" [queryParams]="{categoria: 'aretes'}"><span>Aretes</span></a>
+    <a routerLink="/tienda" [queryParams]="{categoria: 'relojes'}"><span>Relojes</span></a>
+    <a routerLink="/tienda" [queryParams]="{categoria: 'dijes'}"><span>Dijes</span></a>
+  </div>
+</nav>
